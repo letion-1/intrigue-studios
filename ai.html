@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;background:var(--pap
 .modal .x svg{width:16px;height:16px;stroke:var(--navy);stroke-width:2;fill:none;stroke-linecap:round}
 .modal.video .box{width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-color:#000}
 .modal.video.vertical .box{width:min(400px,100%);aspect-ratio:9/16;max-height:88vh}
-.modal.video .box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal.video .box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .modal .out{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px}
 .modal .out a{color:#C9CDD8;text-decoration:underline;text-underline-offset:3px}
 .modal.video .box{overflow:visible}
@@ -546,9 +546,11 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal.open').forEach(closeModal)});
 
   /* videos load only on click, so YouTube, Vimeo and Drive set nothing until someone presses play */
-  function playVideo(src,link,site,vertical,title){
-    var vm=$('#videoModal');
+  function playVideo(src,link,site,vertical,title,ar){
+    var vm=$('#videoModal'),bx=$('.box',vm);
+    ar=parseFloat(ar);if(ar>0)vertical=ar<1;
     vm.classList.toggle('vertical',!!vertical);
+    bx.style.aspectRatio=ar>0?String(ar):'';
     $('#videoSlot').innerHTML='<iframe src="'+src+'" title="'+title+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
     $('#videoOut').innerHTML='<a href="'+link+'" target="_blank" rel="noopener">'+tr('Open on '+site)+'</a>';
     openModal(vm);
@@ -562,7 +564,7 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
   $$('[data-vimeo]').forEach(function(el){
     el.addEventListener('click',function(){
       var id=el.getAttribute('data-vimeo'),h=el.getAttribute('data-h');
-      playVideo('https://player.vimeo.com/video/'+id+'?autoplay=1&dnt=1&title=0&byline=0&portrait=0'+(h?'&h='+h:''),'https://vimeo.com/'+id,'Vimeo',el.getAttribute('data-vertical'),el.getAttribute('data-title'));
+      playVideo('https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0'+(h?'&h='+h:''),'https://vimeo.com/'+id,'Vimeo',el.getAttribute('data-vertical'),el.getAttribute('data-title'),el.getAttribute('data-ar'));
     });
   });
   $$('[data-drive]').forEach(function(el){
@@ -574,12 +576,12 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
 
   /* Vimeo posters: fetched from Vimeo when a tile has no local poster */
   $$('[data-vimeo]').forEach(function(el){
-    if($('img',el))return;
-    var id=el.getAttribute('data-vimeo');
+    var id=el.getAttribute('data-vimeo'),hasImg=!!$('img',el);
     fetch('https://vimeo.com/api/oembed.json?width=720&url='+encodeURIComponent('https://vimeo.com/'+id))
       .then(function(r){return r.ok?r.json():null})
-      .then(function(j){return j&&j.thumbnail_url?j.thumbnail_url:null},function(){return null})
+      .then(function(j){if(j&&j.width&&j.height)el.setAttribute('data-ar',(j.width/j.height).toFixed(4));return j&&j.thumbnail_url?j.thumbnail_url:null},function(){return null})
       .then(function(u){
+        if(hasImg)return;
         var im=new Image();im.alt='';
         var tried=false;
         im.onerror=function(){ if(!tried){tried=true;im.src='https://vumbnail.com/'+id+'.jpg'}else{im.remove()} };
