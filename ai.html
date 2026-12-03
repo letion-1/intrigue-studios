@@ -249,6 +249,17 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
 .cal-head .x{position:static;width:36px;height:36px}
 .cal-body{flex:1;min-height:0;background:#fff}
 .cal-body iframe{width:100%;height:100%;border:0;display:block}
+
+.hero-video{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hero-video.on{opacity:1}
+.hero-video iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%) scale(1.14);border:0;pointer-events:none}
+.sound{position:absolute;right:max(24px,calc((100vw - 1160px)/2 + 24px));bottom:clamp(44px,9vh,92px);z-index:3;display:none;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(240,237,228,.4);background:rgba(16,20,31,.5);backdrop-filter:blur(6px);color:#F0EDE4;font-size:13.5px;font-weight:600;cursor:pointer}
+.sound.show{display:inline-flex}
+.sound:hover{background:var(--gold);border-color:var(--gold);color:#1C2333}
+.sound svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sound .on{display:none}
+.sound.live .on{display:block}.sound.live .off{display:none}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 </style>
 </head>
 <body>
@@ -277,6 +288,8 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
 
 <header class="hero" id="top">
   <img class="hero-img" src="ai-assets/burning-village.jpg" alt="A Maasai village burning at dusk, a still from the film Ashes">
+  <div class="hero-video" id="heroVideo" aria-hidden="true"></div>
+  <button class="sound" id="soundBtn" type="button" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="soundTxt">Sound on</span></button>
   <div class="wrap">
     <h1>Ashes</h1>
     <p class="tag">Some promises survive even when everything else turns to ashes.</p>
@@ -483,7 +496,7 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
     "© 2026 INTRIGUE STUDIOS. All rights reserved.":"© 2026 INTRIGUE STUDIOS. Alle Rechte vorbehalten.",
     "We use only the cookies needed to run this site unless you agree to more. Details are in our":"Wir verwenden nur die für den Betrieb der Seite nötigen Cookies, sofern Sie nicht mehr zustimmen. Details finden Sie in unserer",
     "privacy policy":"Datenschutzerklärung","Accept":"Akzeptieren","Decline":"Ablehnen",
-    "Open on YouTube":"Auf YouTube öffnen","Open on Vimeo":"Auf Vimeo öffnen","Open on Drive":"In Drive öffnen","Cast and screenplay sheets":"Besetzungs- und Drehbuchblätter","The people and pages the film was built from.":"Die Figuren und Seiten, aus denen der Film entstand.","A fictional dramatization inspired by East African cultural settings, not a documentary reconstruction of a specific historical event.":"Eine fiktive Dramatisierung, inspiriert von ostafrikanischen Kulturräumen, keine dokumentarische Rekonstruktion eines bestimmten historischen Ereignisses.","Social content":"Social-Media-Inhalte","Short vertical videos made for Instagram, TikTok and Meta.":"Kurze Hochformat-Videos für Instagram, TikTok und Meta.","Social video":"Social-Video","Each one keeps the same face, build and wardrobe in every shot. Tap a sheet to see it full size.":"Jede Figur behält in jeder Einstellung dasselbe Gesicht, dieselbe Statur und dieselbe Garderobe. Tippen Sie auf ein Blatt für die Vollansicht.","Close":"Schließen","Previous":"Zurück","Next":"Weiter"
+    "Open on YouTube":"Auf YouTube öffnen","Open on Vimeo":"Auf Vimeo öffnen","Open on Drive":"In Drive öffnen","Sound on":"Ton an","Sound off":"Ton aus","Cast and screenplay sheets":"Besetzungs- und Drehbuchblätter","The people and pages the film was built from.":"Die Figuren und Seiten, aus denen der Film entstand.","A fictional dramatization inspired by East African cultural settings, not a documentary reconstruction of a specific historical event.":"Eine fiktive Dramatisierung, inspiriert von ostafrikanischen Kulturräumen, keine dokumentarische Rekonstruktion eines bestimmten historischen Ereignisses.","Social content":"Social-Media-Inhalte","Short vertical videos made for Instagram, TikTok and Meta.":"Kurze Hochformat-Videos für Instagram, TikTok und Meta.","Social video":"Social-Video","Each one keeps the same face, build and wardrobe in every shot. Tap a sheet to see it full size.":"Jede Figur behält in jeder Einstellung dasselbe Gesicht, dieselbe Statur und dieselbe Garderobe. Tippen Sie auf ein Blatt für die Vollansicht.","Close":"Schließen","Previous":"Zurück","Next":"Weiter"
   };
   var EN_OF={};Object.keys(DE).forEach(function(k){EN_OF[DE[k]]=k});
   var TITLES={en:['AI Film and Content | INTRIGUE STUDIOS','Short films, property walkthroughs, UGC ads and characters made with generative AI by Intrigue Studios.'],
@@ -615,12 +628,38 @@ html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webk
     });
   });
 
+
+  /* hero: the trailer plays muted and looping behind the title.
+     YouTube is contacted only after the visitor accepts cookies. Set to false to autoplay for everyone. */
+  var REQUIRE_CONSENT=true, HERO_ID='MVzp_Htn3XE';
+  var heroEl=$('#heroVideo'),heroFrame=null,soundBtn=$('#soundBtn'),heroLive=false;
+  function ytCmd(fn,args){if(heroFrame&&heroFrame.contentWindow)heroFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}
+  function startHero(){
+    if(heroFrame||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(navigator.connection&&navigator.connection.saveData)return;
+    heroFrame=document.createElement('iframe');
+    heroFrame.src='https://www.youtube-nocookie.com/embed/'+HERO_ID+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+HERO_ID+'&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1';
+    heroFrame.setAttribute('allow','autoplay; encrypted-media');heroFrame.setAttribute('tabindex','-1');heroFrame.title='';
+    heroFrame.addEventListener('load',function(){setTimeout(function(){heroEl.classList.add('on');soundBtn.classList.add('show')},1200)});
+    heroEl.appendChild(heroFrame);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ytCmd(en[0].isIntersecting?'playVideo':'pauseVideo')},{threshold:.1}).observe($('.hero'));
+    }
+  }
+  soundBtn.addEventListener('click',function(){
+    heroLive=!heroLive;ytCmd(heroLive?'unMute':'mute');
+    soundBtn.classList.toggle('live',heroLive);
+    $('#soundTxt').textContent=tr(heroLive?'Sound off':'Sound on');
+    soundBtn.setAttribute('aria-label',heroLive?'Turn sound off':'Turn sound on');
+  });
+
   try{if(localStorage.getItem('lang')==='de')applyLang('de')}catch(e){}
 
   /* consent: same key as index.html */
   var consent=$('#consent');
   try{if(!localStorage.getItem('consent'))consent.classList.add('show')}catch(e){consent.classList.add('show')}
-  function setConsent(v){try{localStorage.setItem('consent',v)}catch(e){}consent.classList.remove('show')}
+  function setConsent(v){try{localStorage.setItem('consent',v)}catch(e){}consent.classList.remove('show');if(v==='accepted')startHero()}
+  try{if(!REQUIRE_CONSENT||localStorage.getItem('consent')==='accepted')startHero()}catch(e){if(!REQUIRE_CONSENT)startHero()}
   $('#consentYes').addEventListener('click',function(){setConsent('accepted')});
   $('#consentNo').addEventListener('click',function(){setConsent('declined')});
 })();
