@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Film and Content | INTRIGUE STUDIOS</title>
+<meta name="description" content="Short films, property walkthroughs, UGC ads and characters made with generative AI by Intrigue Studios.">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Intrigue Studios">
+<meta property="og:title" content="AI Film and Content | INTRIGUE STUDIOS">
+<meta property="og:description" content="Short films, property walkthroughs, UGC ads and characters made with generative AI.">
+<meta property="og:image" content="https://intriguestudios.de/ai-assets/ashes-poster.jpg">
+<meta property="og:url" content="https://intriguestudios.de/ai.html">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/* Tokens copied from index.html so both pages switch together */
+:root{
+  --navy:#1C2333;
+  --navy-2:#2A3346;
+  --gold:#B08D57;
+  --gold-2:#8F6F3F;
+  --gold-soft:rgba(176,141,87,.13);
+  --cream:#F5F3EC;
+  --paper:#FFFFFF;
+  --line:#E3E0D6;
+  --ink-soft:#5F5F57;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Work Sans',system-ui,sans-serif;
+  --r:6px;
+  /* the cinema band stays dark in both themes */
+  --night:#10141F;
+  --night-2:#1A2130;
+  --night-line:#2B3245;
+  --night-text:#F0EDE4;
+  --night-soft:#A3A9B8;
+}
+html[data-theme="dark"]{
+  --navy:#F0EDE4;
+  --navy-2:#FFFFFF;
+  --cream:#10141F;
+  --paper:#1A2130;
+  --line:#2B3245;
+  --ink-soft:#A3A9B8;
+  --gold:#C6A46A;
+  --gold-2:#D9B87A;
+  --gold-soft:rgba(198,164,106,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;color:inherit}
+::selection{background:rgba(176,141,87,.3)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12}
+h2{font-size:clamp(28px,3.6vw,40px)}
+.lede{color:var(--ink-soft);max-width:560px;font-size:17px}
+
+/* buttons (same as site) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:var(--r);font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;background:var(--navy);color:var(--cream);transition:background .2s,transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);background:var(--navy-2)}
+.btn.gold{background:var(--gold);color:#1C2333}
+.btn.gold:hover{background:var(--gold-2);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--cream)}
+.btn.small{padding:10px 18px;font-size:14px}
+.btn svg{width:15px;height:15px;fill:currentColor}
+.btn.light{background:var(--night-text);color:var(--night)}
+.btn.light:hover{background:#fff;color:var(--night)}
+.btn.glass{background:rgba(240,237,228,.12);border-color:rgba(240,237,228,.35);color:var(--night-text);backdrop-filter:blur(6px)}
+.btn.glass:hover{background:rgba(240,237,228,.22);color:#fff}
+
+/* nav (same as site) */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.nav-links{display:flex;gap:22px;font-size:14px;font-weight:500;color:var(--ink-soft)}
+.nav-links a:hover,.nav-links a.on{color:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.theme-toggle svg{width:17px;height:17px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .sun{display:none}
+html[data-theme="dark"] .theme-toggle .sun{display:block}
+html[data-theme="dark"] .theme-toggle .moon{display:none}
+.lang-toggle{height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--ink-soft)}
+.lang-toggle .sep{opacity:.4}
+html[data-lang="de"] .lang-toggle .de,html:not([data-lang="de"]) .lang-toggle .en{color:var(--navy)}
+
+/* hero: always dark, cinematic */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night);color:var(--night-text)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;animation:push 24s ease-out forwards}
+@keyframes push{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--night) 3%,rgba(16,20,31,.6) 38%,rgba(16,20,31,.12) 72%),linear-gradient(to right,rgba(16,20,31,.72),rgba(16,20,31,0) 62%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(44px,9vh,92px)}
+.hero h1{font-size:clamp(72px,15vw,184px);line-height:.88;letter-spacing:-.025em;font-weight:600}
+.hero .tag{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,27px);max-width:30ch;line-height:1.35}
+.hero .meta{margin-top:12px;font-size:14.5px;color:var(--night-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* cinema band */
+.cinema{background:var(--night);color:var(--night-text);padding:clamp(56px,8vw,104px) 0}
+.feature{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.poster{border-radius:var(--r);overflow:hidden;box-shadow:0 36px 70px -30px rgba(0,0,0,.8);aspect-ratio:688/1024;background:var(--night-2)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.feature h2{font-size:clamp(30px,4.2vw,52px)}
+.feature .story{margin-top:18px;font-family:var(--serif);font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#E6E2D6;max-width:46ch}
+.facts{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:8px 26px;font-size:14.5px;max-width:48ch}
+.facts dt{color:var(--night-soft)}
+.facts dd{color:var(--night-text)}
+.cinema .head{margin-top:clamp(52px,7vw,88px);margin-bottom:20px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.cinema .head p{color:var(--night-soft);font-size:15px}
+
+/* rows */
+.rowwrap{position:relative}
+.row{display:flex;gap:16px;overflow-x:auto;padding:6px 24px 20px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.row::-webkit-scrollbar{height:6px}
+.row::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+.rowwrap.inner .row{padding-left:max(24px,calc((100vw - 1160px)/2 + 24px));padding-right:24px}
+.tile{position:relative;flex:0 0 clamp(270px,31vw,400px);aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:var(--night-2);border:1px solid var(--night-line);scroll-snap-align:start;display:block;cursor:pointer;text-align:left;padding:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile.tall{flex-basis:clamp(190px,21vw,250px);aspect-ratio:9/13}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile .ph{position:absolute;inset:0;background:radial-gradient(120% 90% at 25% 15%,#2A3346,#1A2130 60%,#10141F)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,13,22,.88),rgba(10,13,22,0) 55%);pointer-events:none}
+.tile .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#F0EDE4}
+.tile .cap b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.2}
+.tile .cap span{font-size:13px;color:#C9CDD8}
+.tile .play{position:absolute;z-index:2;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1.5px solid rgba(240,237,228,.85);background:rgba(16,20,31,.25);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.tile .play svg{width:17px;height:17px;fill:#F0EDE4;margin-left:3px;transition:fill .3s}
+.tile:hover,.tile:focus-visible{transform:scale(1.035);box-shadow:0 22px 44px -16px rgba(0,0,0,.6);z-index:3}
+.tile:hover img{transform:scale(1.05)}
+.tile:hover .play{background:var(--gold);border-color:var(--gold)}
+.tile:hover .play svg{fill:#1C2333}
+
+/* themed sections */
+.sec{padding:clamp(56px,8vw,96px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head .lede{font-size:16px}
+.sec .tile{border-color:var(--line)}
+
+/* characters */
+.cast{display:grid;grid-template-columns:minmax(240px,400px) 1fr;gap:16px}
+.sheet{border-radius:var(--r);overflow:hidden;background:var(--night-2);border:1px solid var(--line)}
+.sheet img{width:100%;height:100%;object-fit:cover}
+.stills{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:auto auto;gap:16px}
+.stills figure{border-radius:var(--r);overflow:hidden;background:var(--night-2);border:1px solid var(--line);aspect-ratio:16/10}
+.stills figure:first-child{grid-column:span 2;aspect-ratio:16/8.4}
+.stills img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.stills figure:hover img{transform:scale(1.04)}
+.count{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 56px;color:var(--ink-soft);font-size:15px}
+.count b{font-family:var(--serif);font-weight:600;font-size:36px;color:var(--navy);margin-right:8px;line-height:1}
+
+/* closing */
+.closing{padding:clamp(72px,10vw,128px) 0 clamp(72px,10vw,120px)}
+.closing h2{font-size:clamp(32px,5vw,60px);max-width:18ch}
+.closing .lede{margin-top:18px}
+
+/* footer (same as site) */
+footer{border-top:1px solid var(--line);padding:56px 0 28px;background:var(--paper)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot p{color:var(--ink-soft);font-size:14px;max-width:300px;margin-top:10px}
+.foot h4{font-size:14px;font-weight:600;margin-bottom:12px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot a{font-size:14px;color:var(--ink-soft)}
+.foot a:hover{color:var(--navy)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.foot-bottom .legal{display:flex;gap:22px}
+.foot-bottom a:hover{color:var(--navy)}
+
+/* modals */
+.modal{position:fixed;inset:0;z-index:300;background:rgba(16,20,31,.9);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .box{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.modal .x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.modal .x svg{width:16px;height:16px;stroke:var(--navy);stroke-width:2;fill:none;stroke-linecap:round}
+.modal.video .box{width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-color:#000}
+.modal.video.vertical .box{width:min(400px,100%);aspect-ratio:9/16;max-height:88vh}
+.modal.video .box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal.cal .box{width:min(760px,100%);height:min(720px,92vh)}
+.modal.cal iframe{width:100%;flex:1;border:0}
+.modal .out{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:13px}
+.modal .out a{color:#C9CDD8;text-decoration:underline;text-underline-offset:3px}
+.modal.video .box{overflow:visible}
+
+/* consent (same as site) */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:250;max-width:620px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4);display:none;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.consent.show{display:flex}
+.consent p{flex:1 1 280px}
+.consent a{text-decoration:underline;text-underline-offset:3px}
+.consent .row{display:flex;gap:8px;padding:0;overflow:visible}
+
+html[lang="de"] h1,html[lang="de"] h2,html[lang="de"] h3,html[lang="de"] p{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+
+@media(max-width:1100px){.nav-links{display:none}}
+@media(max-width:900px){.foot{grid-template-columns:1fr 1fr}.cast{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .nav-inner{padding:0 16px;gap:8px;height:60px}
+  .brand{font-size:14.5px;letter-spacing:.02em}
+  .nav-right{gap:6px}
+  .lang-toggle{height:36px;padding:0 10px;font-size:12px}
+  .theme-toggle{width:36px;height:36px}
+  .nav-right .btn.small{padding:9px 12px;font-size:13px;white-space:nowrap}
+  .wrap{padding:0 18px}
+  .feature{grid-template-columns:1fr}
+  .poster{max-width:280px}
+  .foot{grid-template-columns:1fr}
+  .row{padding-left:18px;padding-right:18px}
+  .stills{grid-template-columns:1fr}
+  .stills figure:first-child{grid-column:auto}
+}
+@media(max-width:440px){.nav-inner{padding:0 14px}.brand{font-size:12px}.nav-right .btn.small{padding:8px 10px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-img{animation:none}.tile,.tile img,.stills img{transition:none}}
+
+.facts+.note,.note{margin-top:18px;font-size:13.5px;color:var(--night-soft);max-width:52ch}
+.tile.portrait{flex-basis:clamp(170px,19vw,240px);aspect-ratio:3/4}
+.chargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.chargrid .tile{flex:none;width:100%;aspect-ratio:3/4}
+.arrow{position:absolute;top:calc(50% - 10px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(16,20,31,.82);border:1px solid rgba(240,237,228,.4);color:#F0EDE4;display:none;place-items:center;z-index:6;cursor:pointer;transition:background .2s}
+.arrow:hover{background:var(--gold);border-color:var(--gold);color:#1C2333}
+.arrow svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arrow.prev{left:14px}.arrow.next{right:14px}
+@media(hover:hover) and (min-width:900px){.rowwrap:hover .arrow{display:grid}.rowwrap:hover .arrow[hidden]{display:none}}
+.modal.lb{flex-direction:column;gap:12px}
+.modal.lb .box{background:transparent;border:0;overflow:visible;max-width:96vw}
+.modal.lb img{max-width:min(96vw,1100px);max-height:80vh;width:auto;height:auto;object-fit:contain;border-radius:6px;background:var(--night-2)}
+.modal.lb .lbcap{color:#E6E2D6;font-size:14px;text-align:center}
+.modal.lb .step{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(240,237,228,.14);border:1px solid rgba(240,237,228,.35);color:#F0EDE4;display:grid;place-items:center;cursor:pointer;z-index:3}
+.modal.lb .step:hover{background:var(--gold);color:#1C2333;border-color:var(--gold)}
+.modal.lb .step svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.modal.lb .step.prev{left:14px}.modal.lb .step.next{right:14px}
+.modal.lb .x{background:rgba(240,237,228,.14);border-color:rgba(240,237,228,.35)}
+.modal.lb .x svg{stroke:#F0EDE4}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">INTRIGUE STUDIOS</a>
+    <div class="nav-links">
+      <a href="index.html#platform">Platform</a>
+      <a href="index.html#automations">Automations</a>
+      <a href="ai.html" class="on">AI Film</a>
+      <a href="index.html#programs">Industries</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#about">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Sprache wechseln, switch language"><span class="lg en">EN</span><span class="sep">/</span><span class="lg de">DE</span></button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn gold small" href="#" data-book>Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="ai-assets/burning-village.jpg" alt="A Maasai village burning at dusk, a still from the film Ashes">
+  <div class="wrap">
+    <h1>Ashes</h1>
+    <p class="tag">Some promises survive even when everything else turns to ashes.</p>
+    <p class="meta">An African historical short film. Written and directed by Letion Ketienya.</p>
+    <div class="btns">
+      <button class="btn light" type="button" data-yt="D0gMedgzk0o" data-title="ASHES, the film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Watch the film</button>
+      <button class="btn glass" type="button" data-yt="MVzp_Htn3XE" data-title="ASHES, official trailer">Watch the trailer</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cinema" id="films">
+  <div class="wrap">
+    <div class="feature">
+      <div class="poster"><img src="ai-assets/ashes-poster.jpg" alt="Ashes film poster" loading="lazy"></div>
+      <div>
+        <h2>Two brothers, one famine, and a war that follows</h2>
+        <p class="story">Set among the Maasai and Abagusii of East Africa, Ashes follows Leshan and Supeiyo as hunger pushes their community into conflict. A story about brotherhood, loss and what survival costs.</p>
+        <dl class="facts">
+          <dt>Language</dt><dd>Kiswahili and English, English subtitles</dd>
+          <dt>Edition</dt><dd>Festival Competition Cut</dd>
+          <dt>Made with</dt><dd>ChatGPT, Higgsfield, Seedance, DaVinci Resolve</dd>
+          <dt>Festival</dt><dd>Artefact AI Film Festival 2026, theme (Dis)Connection</dd>
+        </dl>
+        <p class="note">A fictional dramatization inspired by East African cultural settings, not a documentary reconstruction of a specific historical event.</p>
+        <div class="btns">
+          <button class="btn gold" type="button" data-yt="D0gMedgzk0o" data-title="ASHES, the film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play the film</button>
+          <button class="btn glass" type="button" data-yt="MVzp_Htn3XE" data-title="ASHES, official trailer">Trailer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="head">
+      <h3 style="font-size:24px">From the film</h3>
+      <p>Every frame generated, directed and graded in house.</p>
+    </div>
+  </div>
+  <div class="rowwrap inner">
+    <div class="row" aria-label="Stills from Ashes">
+      <button class="tile" type="button" data-yt="D0gMedgzk0o" data-title="ASHES, the film"><img src="ai-assets/campfire.jpg" alt="Elders gather around a fire" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Ashes</b><span>Full film</span></span></button>
+      <button class="tile" type="button" data-yt="MVzp_Htn3XE" data-title="ASHES, official trailer"><img src="ai-assets/beads-fire.jpg" alt="Leshan in front of the fire" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Ashes</b><span>Official trailer</span></span></button>
+      <button class="tile" type="button" data-yt="D0gMedgzk0o" data-title="ASHES, the film"><img src="ai-assets/elder.jpg" alt="An elder sits in a hut with cowrie shells" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>The elder</b><span>Scene from Ashes</span></span></button>
+      <button class="tile" type="button" data-yt="D0gMedgzk0o" data-title="ASHES, the film"><img src="ai-assets/hands.jpg" alt="Hands at a doorway" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Threshold</b><span>Scene from Ashes</span></span></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="head" style="margin-top:clamp(40px,5vw,64px)">
+      <h3 style="font-size:24px">Cast and screenplay sheets</h3>
+      <p>The people and pages the film was built from.</p>
+    </div>
+  </div>
+  <div class="rowwrap inner"><div class="row" aria-label="Character and screenplay sheets"><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1MuSkuTYbUxt4Sba1UuCGr5MRbi9HWy3k&amp;sz=w1800" data-title="Leshan, character sheet"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1MuSkuTYbUxt4Sba1UuCGr5MRbi9HWy3k&amp;sz=w600" alt="Leshan, character sheet" loading="lazy" onerror="this.remove()"><span class="cap"><b>Leshan, character sheet</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1CyH4OOHo-ayxSTjkb1Az0irTiiHXg2HL&amp;sz=w1800" data-title="Supeiyo, cast sheet"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1CyH4OOHo-ayxSTjkb1Az0irTiiHXg2HL&amp;sz=w600" alt="Supeiyo, cast sheet" loading="lazy" onerror="this.remove()"><span class="cap"><b>Supeiyo, cast sheet</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1u6DTiKWvOCzpUEyDsGPhkVdWWoPDVLgz&amp;sz=w1800" data-title="Leshan, look 1"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1u6DTiKWvOCzpUEyDsGPhkVdWWoPDVLgz&amp;sz=w600" alt="Leshan, look 1" loading="lazy" onerror="this.remove()"><span class="cap"><b>Leshan, look 1</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1P2AFSXXIY12OHzsqd8qJzN7MNwc1JBEx&amp;sz=w1800" data-title="Leshan, look 2"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1P2AFSXXIY12OHzsqd8qJzN7MNwc1JBEx&amp;sz=w600" alt="Leshan, look 2" loading="lazy" onerror="this.remove()"><span class="cap"><b>Leshan, look 2</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1ztYbX-geupc4GrQE_XglAJPGy43C_s-U&amp;sz=w1800" data-title="Leshan, look 3"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1ztYbX-geupc4GrQE_XglAJPGy43C_s-U&amp;sz=w600" alt="Leshan, look 3" loading="lazy" onerror="this.remove()"><span class="cap"><b>Leshan, look 3</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1Ligo9Icy6osyCFEnU9JaXUGPwzjyaZzN&amp;sz=w1800" data-title="Leshan, look 4"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1Ligo9Icy6osyCFEnU9JaXUGPwzjyaZzN&amp;sz=w600" alt="Leshan, look 4" loading="lazy" onerror="this.remove()"><span class="cap"><b>Leshan, look 4</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1v4wLnaUS-Bwor3GvZrvq5N-2jTz3J9Mw&amp;sz=w1800" data-title="Screenplay sheet 1"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1v4wLnaUS-Bwor3GvZrvq5N-2jTz3J9Mw&amp;sz=w600" alt="Screenplay sheet 1" loading="lazy" onerror="this.remove()"><span class="cap"><b>Screenplay sheet 1</b><span>Ashes</span></span></button><button class="tile portrait" type="button" data-lb="sheets" data-full="https://drive.google.com/thumbnail?id=1dHIZDj1g9TzSk0vHdApvPePtA2wqp3DK&amp;sz=w1800" data-title="Screenplay sheet 2"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1dHIZDj1g9TzSk0vHdApvPePtA2wqp3DK&amp;sz=w600" alt="Screenplay sheet 2" loading="lazy" onerror="this.remove()"><span class="cap"><b>Screenplay sheet 2</b><span>Ashes</span></span></button></div></div>
+</section>
+
+<section class="sec" id="property">
+  <div class="wrap"><div class="sec-head"><h2>Property walkthroughs</h2><p class="lede">Cinematic tours for listings that never had a film crew.</p></div></div>
+  <div class="rowwrap inner"><div class="row" aria-label="Property walkthroughs"><button class="tile" type="button" data-vimeo="1235787947" data-title="Property 1"><span class="ph"></span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Property 1</b><span>Walkthrough</span></span></button><button class="tile" type="button" data-vimeo="1235788042" data-title="Property 2"><span class="ph"></span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Property 2</b><span>Walkthrough</span></span></button><button class="tile" type="button" data-vimeo="1235786958" data-title="Property 3"><span class="ph"></span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Property 3</b><span>Walkthrough</span></span></button><button class="tile" type="button" data-vimeo="1235787875" data-title="Property 4"><span class="ph"></span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Property 4</b><span>Walkthrough</span></span></button></div></div>
+</section>
+
+<section class="sec" id="social">
+  <div class="wrap"><div class="sec-head"><h2>Social content</h2><p class="lede">Short vertical videos made for Instagram, TikTok and Meta.</p></div></div>
+  <div class="rowwrap inner"><div class="row" aria-label="Social media content"><button class="tile tall" type="button" data-vimeo="1209112342" data-vertical="1" data-title="Content 1"><span class="ph"></span><img src="ai-assets/ugc-2.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 1</b><span>Social video</span></span></button><button class="tile tall" type="button" data-vimeo="1209112341" data-vertical="1" data-title="Content 2"><span class="ph"></span><img src="ai-assets/ugc-1.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 2</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="1rUKGlOSDTewynfcKyjfEipYxCjgo9oh8" data-vertical="1" data-title="Content 3"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1rUKGlOSDTewynfcKyjfEipYxCjgo9oh8&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 3</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="16x49QR9tvixDg-pgbaY9lJpbzaq9GIiy" data-vertical="1" data-title="Content 4"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=16x49QR9tvixDg-pgbaY9lJpbzaq9GIiy&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 4</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="117mHM3zSFsfSgu5MxLkL6UAjJxO2RRhP" data-vertical="1" data-title="Content 5"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=117mHM3zSFsfSgu5MxLkL6UAjJxO2RRhP&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 5</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="1gKW12yNmKuRVGc2WpLYpVX6pI55k_BH3" data-vertical="1" data-title="Content 6"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1gKW12yNmKuRVGc2WpLYpVX6pI55k_BH3&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 6</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="1swVjBAYSnRUkw_B5HYvQ0dQXeotOd0cE" data-vertical="1" data-title="Content 7"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1swVjBAYSnRUkw_B5HYvQ0dQXeotOd0cE&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 7</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="1t3KgDmz2zU-_AE4F8aJFdOqSRWl8aW3G" data-vertical="1" data-title="Content 8"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1t3KgDmz2zU-_AE4F8aJFdOqSRWl8aW3G&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 8</b><span>Social video</span></span></button><button class="tile tall" type="button" data-drive="1IyNRpq0A5U1z_I2zlvkKbFAlueLPG0fP" data-vertical="1" data-title="Content 9"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1IyNRpq0A5U1z_I2zlvkKbFAlueLPG0fP&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>Content 9</b><span>Social video</span></span></button></div></div>
+</section>
+
+<section class="sec" id="ugc">
+  <div class="wrap"><div class="sec-head"><h2>UGC ads</h2><p class="lede">Creator style product and fashion ads, built for vertical feeds.</p></div></div>
+  <div class="rowwrap inner"><div class="row" aria-label="UGC ads"><button class="tile tall" type="button" data-drive="1oawaOvq3V8oONqANFvpvvERizKp8Ifhs" data-vertical="1" data-title="UGC ad 1"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1oawaOvq3V8oONqANFvpvvERizKp8Ifhs&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 1</b><span>Vertical, 9:16</span></span></button><button class="tile tall" type="button" data-drive="158zXvfQrJFggTWN9eV0LMGHfv6UGvE3Y" data-vertical="1" data-title="UGC ad 2"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=158zXvfQrJFggTWN9eV0LMGHfv6UGvE3Y&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 2</b><span>Vertical, 9:16</span></span></button><button class="tile tall" type="button" data-drive="1LZEzQPSLt0vvXH8R_32eAUFk737DcM6B" data-vertical="1" data-title="UGC ad 3"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1LZEzQPSLt0vvXH8R_32eAUFk737DcM6B&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 3</b><span>Vertical, 9:16</span></span></button><button class="tile tall" type="button" data-drive="1MZ5caHMncHOBOTZOdj-5XICDkT3TR0KO" data-vertical="1" data-title="UGC ad 4"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1MZ5caHMncHOBOTZOdj-5XICDkT3TR0KO&amp;sz=w500" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 4</b><span>Vertical, 9:16</span></span></button><button class="tile tall" type="button" data-vimeo="1191833948" data-vertical="1" data-title="UGC ad 5"><span class="ph"></span><img src="ai-assets/ugc-4.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 5</b><span>Vertical, 9:16</span></span></button><button class="tile tall" type="button" data-vimeo="1191833438" data-vertical="1" data-title="UGC ad 6"><span class="ph"></span><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span class="cap"><b>UGC ad 6</b><span>Vertical, 9:16</span></span></button></div></div>
+</section>
+
+<section class="sec" id="characters">
+  <div class="wrap">
+    <div class="sec-head"><h2>Characters</h2><p class="lede">Each one keeps the same face, build and wardrobe in every shot. Tap a sheet to see it full size.</p></div>
+    <div class="chargrid"><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1Cu8msp6OzPvJQSrRjEmAG7c94EKIIe7Z&amp;sz=w1800" data-title="Character 1"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1Cu8msp6OzPvJQSrRjEmAG7c94EKIIe7Z&amp;sz=w600" alt="Character 1" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 1</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1xt9aoxFPnd6qqKwMxLSS4BJopWAoIsLg&amp;sz=w1800" data-title="Character 2"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1xt9aoxFPnd6qqKwMxLSS4BJopWAoIsLg&amp;sz=w600" alt="Character 2" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 2</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1TlGcwdDQcv8EN5fCx2wAGN6Pl6-jMam_&amp;sz=w1800" data-title="Character 3"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1TlGcwdDQcv8EN5fCx2wAGN6Pl6-jMam_&amp;sz=w600" alt="Character 3" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 3</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1lMQPDgdBPdCHveRgIrhwyxxv0z4n82WX&amp;sz=w1800" data-title="Character 4"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1lMQPDgdBPdCHveRgIrhwyxxv0z4n82WX&amp;sz=w600" alt="Character 4" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 4</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=17E2H3gcnMJ-eil808dNwHsWAYVIy43Yw&amp;sz=w1800" data-title="Character 5"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=17E2H3gcnMJ-eil808dNwHsWAYVIy43Yw&amp;sz=w600" alt="Character 5" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 5</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1Ii00RZYfccJu-cu_6Nn5jWlYKlfJwUWP&amp;sz=w1800" data-title="Character 6"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1Ii00RZYfccJu-cu_6Nn5jWlYKlfJwUWP&amp;sz=w600" alt="Character 6" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 6</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=1a97Pbt5kRpVtpbigM73vfrFhZ02h0Iqn&amp;sz=w1800" data-title="Character 7"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=1a97Pbt5kRpVtpbigM73vfrFhZ02h0Iqn&amp;sz=w600" alt="Character 7" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 7</b><span>Character sheet</span></span></button><button class="tile portrait" type="button" data-lb="chars" data-full="https://drive.google.com/thumbnail?id=12vYvatxM1t0Qj-wTipEy3VYgxRnfqAMm&amp;sz=w1800" data-title="Character 8"><span class="ph"></span><img src="https://drive.google.com/thumbnail?id=12vYvatxM1t0Qj-wTipEy3VYgxRnfqAMm&amp;sz=w600" alt="Character 8" loading="lazy" onerror="this.remove()"><span class="cap"><b>Character 8</b><span>Character sheet</span></span></button></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Your story, product or property, on screen</h2>
+    <p class="lede">We write, direct and produce AI film and content for brands, agencies and filmmakers. Tell us what you need and we will show you how we would shoot it.</p>
+    <div class="btns">
+      <a class="btn gold" href="#" data-book>Book a call</a>
+      <a class="btn ghost" href="https://drive.google.com/drive/u/0/mobile/folders/1pw8NKV5SJLVULlQyMf_7ra0COnqufKBT?usp=sharing" target="_blank" rel="noopener">See the full portfolio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="brand">INTRIGUE STUDIOS</a>
+        <p>Business software and AI automation. Designed and engineered in Krefeld, Germany.</p>
+      </div>
+      <div>
+        <h4>Offer</h4>
+        <ul>
+          <li><a href="index.html#platform">Operations platform</a></li>
+          <li><a href="index.html#automations">Automations</a></li>
+          <li><a href="ai.html">AI film and content</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="real-estate.html">Real estate</a></li>
+          <li><a href="fitness.html">Fitness</a></li>
+          <li><a href="Bahari-OS.html">Yacht charter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="mailto:team@intriguestudios.de">Contact</a></li>
+          <li><a href="https://www.instagram.com/intriguestudios_" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@badmuonletty" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 INTRIGUE STUDIOS. All rights reserved.</div>
+      <div class="legal">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="agb.html">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal video" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div id="videoSlot"></div>
+    <p class="out" id="videoOut"></p>
+  </div>
+</div>
+
+<div class="modal lb" id="lbModal" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <button class="x" type="button" aria-label="Close" style="position:fixed"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="box"><img id="lbImg" src="" alt=""></div>
+  <p class="lbcap" id="lbCap"></p>
+  <button class="step next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="modal cal" id="calModal" role="dialog" aria-modal="true" aria-label="Book a call" aria-hidden="true">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <iframe id="calFrame" title="Book a call" src="about:blank"></iframe>
+  </div>
+</div>
+
+<div class="consent" id="consent" role="dialog" aria-label="Privacy choice">
+  <p>We use only the cookies needed to run this site unless you agree to more. Details are in our <a href="datenschutz.html">privacy policy</a>.</p>
+  <div class="row">
+    <button class="btn gold small" id="consentYes" type="button">Accept</button>
+    <button class="btn ghost small" id="consentNo" type="button">Decline</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CALENDLY='https://calendly.com/letionketienya/project-insight';
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var root=document.documentElement;
+
+  /* theme: same key as index.html, so the choice carries across pages */
+  $('#themeToggle').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  /* language */
+  var DE={
+    "AI Film":"KI-Film","Platform":"Plattform","Automations":"Automatisierungen","Industries":"Branchen","Pricing":"Preise","About":"Über uns","Get started":"Jetzt starten",
+    "Watch the film":"Film ansehen","Watch the trailer":"Trailer ansehen","Play the film":"Film abspielen","Trailer":"Trailer",
+    "Some promises survive even when everything else turns to ashes.":"Manche Versprechen überleben, selbst wenn alles andere zu Asche wird.",
+    "An African historical short film. Written and directed by Letion Ketienya.":"Ein afrikanischer historischer Kurzfilm. Buch und Regie: Letion Ketienya.",
+    "Two brothers, one famine, and a war that follows":"Zwei Brüder, eine Hungersnot und ein Krieg, der folgt",
+    "Set among the Maasai and Abagusii of East Africa, Ashes follows Leshan and Supeiyo as hunger pushes their community into conflict. A story about brotherhood, loss and what survival costs.":"Ashes spielt bei den Massai und Abagusii in Ostafrika und folgt Leshan und Supeiyo, als der Hunger ihre Gemeinschaft in einen Konflikt treibt. Eine Geschichte über Bruderschaft, Verlust und den Preis des Überlebens.",
+    "Language":"Sprache","Kiswahili and English, English subtitles":"Kiswahili und Englisch, englische Untertitel","Edition":"Fassung","Festival Competition Cut":"Festival-Wettbewerbsfassung","Made with":"Erstellt mit","Festival":"Festival","Artefact AI Film Festival 2026, theme (Dis)Connection":"Artefact AI Film Festival 2026, Thema (Dis)Connection",
+    "From the film":"Aus dem Film","Every frame generated, directed and graded in house.":"Jedes Bild im Haus generiert, inszeniert und gegradet.",
+    "Full film":"Ganzer Film","Official trailer":"Offizieller Trailer","The elder":"Der Älteste","Scene from Ashes":"Szene aus Ashes","Threshold":"Schwelle",
+    "Property walkthroughs":"Immobilien-Rundgänge","Cinematic tours for listings that never had a film crew.":"Filmische Rundgänge für Objekte, die nie ein Filmteam hatten.","Walkthrough":"Rundgang",
+    "UGC ads":"UGC-Anzeigen","Creator style product and fashion ads, built for vertical feeds.":"Produkt- und Mode-Anzeigen im Creator-Stil, gemacht für vertikale Feeds.","Vertical, 9:16":"Hochformat, 9:16",
+    "Characters":"Figuren","Each one keeps the same face, build and wardrobe in every shot.":"Jede Figur behält in jeder Einstellung dasselbe Gesicht, dieselbe Statur und dieselbe Garderobe.",
+    "characters":"Figuren","AI influencers":"KI-Influencer","short films":"Kurzfilme",
+    "Your story, product or property, on screen":"Ihre Geschichte, Ihr Produkt oder Ihre Immobilie auf der Leinwand",
+    "We write, direct and produce AI film and content for brands, agencies and filmmakers. Tell us what you need and we will show you how we would shoot it.":"Wir schreiben, inszenieren und produzieren KI-Filme und Inhalte für Marken, Agenturen und Filmemacher. Sagen Sie uns, was Sie brauchen, und wir zeigen Ihnen, wie wir es drehen würden.",
+    "Book a call":"Gespräch buchen","See the full portfolio":"Ganzes Portfolio ansehen",
+    "Business software and AI automation. Designed and engineered in Krefeld, Germany.":"Unternehmenssoftware und KI-Automatisierung. Gestaltet und entwickelt in Krefeld, Deutschland.",
+    "Offer":"Angebot","Operations platform":"Operations-Plattform","AI film and content":"KI-Film und Inhalte","Company":"Unternehmen","Real estate":"Immobilien","Fitness":"Fitness","Yacht charter":"Yachtcharter","Contact":"Kontakt",
+    "© 2026 INTRIGUE STUDIOS. All rights reserved.":"© 2026 INTRIGUE STUDIOS. Alle Rechte vorbehalten.",
+    "We use only the cookies needed to run this site unless you agree to more. Details are in our":"Wir verwenden nur die für den Betrieb der Seite nötigen Cookies, sofern Sie nicht mehr zustimmen. Details finden Sie in unserer",
+    "privacy policy":"Datenschutzerklärung","Accept":"Akzeptieren","Decline":"Ablehnen",
+    "Open on YouTube":"Auf YouTube öffnen","Open on Vimeo":"Auf Vimeo öffnen","Open on Drive":"In Drive öffnen","Cast and screenplay sheets":"Besetzungs- und Drehbuchblätter","The people and pages the film was built from.":"Die Figuren und Seiten, aus denen der Film entstand.","A fictional dramatization inspired by East African cultural settings, not a documentary reconstruction of a specific historical event.":"Eine fiktive Dramatisierung, inspiriert von ostafrikanischen Kulturräumen, keine dokumentarische Rekonstruktion eines bestimmten historischen Ereignisses.","Social content":"Social-Media-Inhalte","Short vertical videos made for Instagram, TikTok and Meta.":"Kurze Hochformat-Videos für Instagram, TikTok und Meta.","Social video":"Social-Video","Each one keeps the same face, build and wardrobe in every shot. Tap a sheet to see it full size.":"Jede Figur behält in jeder Einstellung dasselbe Gesicht, dieselbe Statur und dieselbe Garderobe. Tippen Sie auf ein Blatt für die Vollansicht.","Close":"Schließen","Previous":"Zurück","Next":"Weiter"
+  };
+  var EN_OF={};Object.keys(DE).forEach(function(k){EN_OF[DE[k]]=k});
+  var TITLES={en:['AI Film and Content | INTRIGUE STUDIOS','Short films, property walkthroughs, UGC ads and characters made with generative AI by Intrigue Studios.'],
+              de:['KI-Film und Inhalte | INTRIGUE STUDIOS','Kurzfilme, Immobilien-Rundgänge, UGC-Anzeigen und Figuren, erstellt mit generativer KI von Intrigue Studios.']};
+  var lang='en';
+  function tr(s){return lang==='de'&&DE[s]?DE[s]:s}
+  function applyLang(l){
+    lang=l;
+    root.lang=l;root.setAttribute('data-lang',l);
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode;
+      if(!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName)||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    var map=l==='de'?DE:EN_OF;
+    nodes.forEach(function(n){
+      var m=n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      var k=m[2].replace(/\s+/g,' ');
+      if(map[k])n.nodeValue=m[1]+map[k]+m[3];
+    });
+    $$('[alt],[aria-label],[title]').forEach(function(el){
+      ['alt','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&map[v])el.setAttribute(a,map[v]);});
+    });
+    document.title=TITLES[l][0];
+    var md=$('meta[name="description"]');if(md)md.setAttribute('content',TITLES[l][1]);
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  $('#langToggle').addEventListener('click',function(){applyLang(lang==='de'?'en':'de')});
+
+  /* modals */
+  var lastFocus=null;
+  function openModal(m){lastFocus=document.activeElement;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var x=$('.x',m);if(x)x.focus();}
+  function closeModal(m){
+    m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';
+    if(m.id==='videoModal'){$('#videoSlot').innerHTML='';}
+    if(m.id==='calModal'){$('#calFrame').src='about:blank';}
+    if(m.id==='lbModal'){$('#lbImg').src='';}
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $$('.modal').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m)closeModal(m)});
+    $('.x',m).addEventListener('click',function(){closeModal(m)});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal.open').forEach(closeModal)});
+
+  /* videos load only on click, so YouTube, Vimeo and Drive set nothing until someone presses play */
+  function playVideo(src,link,site,vertical,title){
+    var vm=$('#videoModal');
+    vm.classList.toggle('vertical',!!vertical);
+    $('#videoSlot').innerHTML='<iframe src="'+src+'" title="'+title+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
+    $('#videoOut').innerHTML='<a href="'+link+'" target="_blank" rel="noopener">'+tr('Open on '+site)+'</a>';
+    openModal(vm);
+  }
+  $$('[data-yt]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var id=el.getAttribute('data-yt');
+      playVideo('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0','https://www.youtube.com/watch?v='+id,'YouTube',false,el.getAttribute('data-title'));
+    });
+  });
+  $$('[data-vimeo]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var id=el.getAttribute('data-vimeo'),h=el.getAttribute('data-h');
+      playVideo('https://player.vimeo.com/video/'+id+'?autoplay=1&dnt=1&title=0&byline=0&portrait=0'+(h?'&h='+h:''),'https://vimeo.com/'+id,'Vimeo',el.getAttribute('data-vertical'),el.getAttribute('data-title'));
+    });
+  });
+  $$('[data-drive]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var id=el.getAttribute('data-drive');
+      playVideo('https://drive.google.com/file/d/'+id+'/preview','https://drive.google.com/file/d/'+id+'/view','Drive',el.getAttribute('data-vertical'),el.getAttribute('data-title'));
+    });
+  });
+
+  /* Vimeo posters: fetched from Vimeo when a tile has no local poster */
+  $$('[data-vimeo]').forEach(function(el){
+    if($('img',el))return;
+    var id=el.getAttribute('data-vimeo');
+    fetch('https://vimeo.com/api/oembed.json?width=720&url='+encodeURIComponent('https://vimeo.com/'+id))
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){
+        if(!j||!j.thumbnail_url)return;
+        var im=new Image();im.alt='';im.loading='lazy';im.src=j.thumbnail_url;
+        el.insertBefore(im,$('.play',el));
+      }).catch(function(){});
+  });
+
+  /* image viewer */
+  var lb=$('#lbModal'),lbImg=$('#lbImg'),lbCap=$('#lbCap'),lbList=[],lbPos=0;
+  function showLb(i){
+    lbPos=(i+lbList.length)%lbList.length;
+    var el=lbList[lbPos];
+    lbImg.src=el.getAttribute('data-full');
+    lbImg.alt=el.getAttribute('data-title')||'';
+    lbCap.textContent=(el.getAttribute('data-title')||'')+'  ('+(lbPos+1)+' / '+lbList.length+')';
+  }
+  $$('[data-lb]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var g=el.getAttribute('data-lb');
+      lbList=$$('[data-lb="'+g+'"]');
+      showLb(lbList.indexOf(el));
+      openModal(lb);
+    });
+  });
+  $('.step.prev',lb).addEventListener('click',function(e){e.stopPropagation();showLb(lbPos-1)});
+  $('.step.next',lb).addEventListener('click',function(e){e.stopPropagation();showLb(lbPos+1)});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='ArrowLeft')showLb(lbPos-1);
+    if(e.key==='ArrowRight')showLb(lbPos+1);
+  });
+
+  /* row arrows (desktop) */
+  $$('.rowwrap').forEach(function(w){
+    var r=$('.row',w);if(!r)return;
+    ['prev','next'].forEach(function(d){
+      var b=document.createElement('button');
+      b.type='button';b.className='arrow '+d;b.setAttribute('aria-label',d==='prev'?'Previous':'Next');
+      b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(d==='prev'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
+      b.addEventListener('click',function(){r.scrollBy({left:(d==='prev'?-1:1)*r.clientWidth*.8,behavior:'smooth'})});
+      w.appendChild(b);
+    });
+  });
+
+  /* booking */
+  $$('[data-book]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var host=location.hostname||'intriguestudios.de';
+      $('#calFrame').src=CALENDLY+'?hide_gdpr_banner=1&embed_type=Inline&embed_domain='+encodeURIComponent(host);
+      openModal($('#calModal'));
+    });
+  });
+
+  try{if(localStorage.getItem('lang')==='de')applyLang('de')}catch(e){}
+
+  /* consent: same key as index.html */
+  var consent=$('#consent');
+  try{if(!localStorage.getItem('consent'))consent.classList.add('show')}catch(e){consent.classList.add('show')}
+  function setConsent(v){try{localStorage.setItem('consent',v)}catch(e){}consent.classList.remove('show')}
+  $('#consentYes').addEventListener('click',function(){setConsent('accepted')});
+  $('#consentNo').addEventListener('click',function(){setConsent('declined')});
+})();
+</script>
+</body>
+</html>
