@@ -41,8 +41,11 @@ p{margin:0}
 #scene{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:50% 50%;transition:transform 1.5s var(--ease)}
 #scene.quick{transition-duration:.7s}#scene.drag{transition:none}
 #scene video,#scene>img{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1;pointer-events:none;user-select:none}
+/* every clip carries its blueprint twin in the lower half: the page shows the top, the lens draws the bottom */
+#scene video{height:200%;clip-path:inset(0 0 50% 0)}
 #scene .top{opacity:1;z-index:3;transition:opacity .28s linear}#scene .under{opacity:1;z-index:2}
 #scene.soft{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+#lens{position:absolute;left:0;top:0;z-index:3;pointer-events:none;border-radius:50%;box-shadow:0 0 0 2px #F6F0E3,0 0 0 3px rgba(8,14,30,.5),0 16px 60px rgba(4,9,22,.6);will-change:transform;visibility:hidden}
 .shade{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .7s var(--ease)}
 .shade.t{background:linear-gradient(90deg,rgba(6,13,30,.78),rgba(6,13,30,.3) 34%,transparent 48%),linear-gradient(rgba(6,13,30,.5),transparent 18%)}
 .shade.r{background:linear-gradient(transparent 52%,rgba(8,10,18,.84)),linear-gradient(rgba(8,10,18,.5),transparent 16%)}
@@ -54,6 +57,7 @@ header .brand{text-decoration:none;font-weight:700;letter-spacing:.02em;margin-r
 .ghost{background:rgba(8,14,30,.5);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.ghost:hover{background:rgba(8,14,30,.8)}
 .ui{position:absolute;z-index:6;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s .5s}
 [data-state=tower] .in-tower,[data-state=plan] .in-plan,[data-state=room] .in-room{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#xr i{width:30px;height:16px;border-radius:9px;background:rgba(246,240,227,.28);position:relative;transition:background .25s}#xr i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:transform .25s}#xr[aria-pressed=true] i{background:var(--gold)}#xr[aria-pressed=true] i::after{transform:translateX(14px)}
 /* tower */
 #intro{left:5%;top:50%;margin-top:28px;width:min(31vw,430px);translate:0 -50%}
 #intro h1{font-size:clamp(34px,4.2vw,62px)}
@@ -103,7 +107,7 @@ dialog iframe{width:100%;height:100%;border:0;display:block}dialog button{positi
 body{font-size:15px}header{padding:10px 5%}#intro{margin-top:20px}#intro h1{font-size:28px}#intro>p{display:none}#floors{margin-top:12px}#floors button{min-height:44px}#panel{margin-top:20px}#panel dl{margin:8px 0 10px}#panel dl div{padding:3px 0}.btn{min-height:44px}#panel dl .opt{display:none}#note{display:none}#room{bottom:20px}#skip{bottom:20px}
 }
 @media (orientation:portrait){
-header{padding:16px 5%}
+header{padding:16px 5%;gap:8px}header .btn{padding:0 13px;font-size:15px;min-height:44px}header .brand{font-size:15px}
 .shade.t{background:linear-gradient(rgba(6,13,30,.86),rgba(6,13,30,.55) 22%,transparent 38%,transparent 66%,rgba(6,13,30,.88) 84%)}
 #intro{top:84px;bottom:64px;margin:0;translate:none;width:auto;right:5%;display:flex;flex-direction:column}
 #intro h1{font-size:clamp(34px,9.6vw,60px)}#intro>p{margin:8px 0 0}
@@ -127,23 +131,25 @@ header{padding:16px 5%}
     <img id="i-tower" class="top" src="residence/tower.jpg" alt="Residential tower on a river at dusk">
     <img id="i-plan" src="residence/plan.jpg" alt="Furnished apartment seen from above with the ceiling removed">
     <img id="i-room" src="residence/room.jpg" alt="Living room with a curved sofa and a view over the river at dusk">
-    <video id="v1f" src="residence/1f.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-    <video id="v2f" src="residence/2f.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-    <video id="v3f" data-src="residence/3f.mp4" muted playsinline aria-hidden="true"></video>
-    <video id="v3b" data-src="residence/3b.mp4" muted playsinline aria-hidden="true"></video>
-    <video id="v2b" data-src="residence/2b.mp4" muted playsinline aria-hidden="true"></video>
-    <video id="v1b" data-src="residence/1b.mp4" muted playsinline aria-hidden="true"></video>
+    <video id="v1f" src="residence/1f-x.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="v2f" src="residence/2f-x.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="v3f" data-src="residence/3f-x.mp4" muted playsinline aria-hidden="true"></video>
+    <video id="v3b" data-src="residence/3b-x.mp4" muted playsinline aria-hidden="true"></video>
+    <video id="v2b" data-src="residence/2b-x.mp4" muted playsinline aria-hidden="true"></video>
+    <video id="v1b" data-src="residence/1b-x.mp4" muted playsinline aria-hidden="true"></video>
   </div>
+  <canvas id="lens" aria-hidden="true"></canvas>
   <div class="shade t"></div><div class="shade r"></div>
 
   <header>
     <a class="brand" href="real-estate.html#explorer">INTRIGUE STUDIOS</a>
+    <button class="btn ghost" id="xr" aria-pressed="true">X-ray <i></i></button>
     <a class="btn ghost book" href="https://calendly.com/letionketienya/project-insight">Let’s talk</a>
   </header>
 
   <section class="ui in-tower" id="intro">
     <h1>Choose your floor.</h1>
-    <p>Pick a residence. It slides out, opens up, and you walk in.</p>
+    <p>Pick a residence and walk in. Move the lens to see the blueprint behind it.</p>
     <ul id="floors"></ul>
   </section>
   <div id="tag" role="status"></div>
@@ -161,7 +167,7 @@ header{padding:16px 5%}
   </section>
 
   <section class="ui in-room" id="room">
-    <div><h2>The living room</h2><p><span id="r-name"></span><span id="look">. Drag to look around</span></p></div>
+    <div><h2>The living room</h2><p><span id="r-name"></span><span id="look"></span></p></div>
     <div class="acts"><button class="btn ghost" data-go="plan">Back to plan</button><a class="btn book" href="https://calendly.com/letionketienya/project-insight">Book a call</a></div>
   </section>
 
@@ -222,7 +228,7 @@ $('#up').onclick=()=>shift(-1);$('#down').onclick=()=>shift(1);
 function open(f){cur=f;fill();hover(0);go('plan');}
 
 /* ---- camera: how the 16:9 scene sits on this screen ---- */
-let sw=0,sh=0;
+let sw=0,sh=0;const lens={on:true,used:false,x:0,y:0,tx:0,ty:0,r:0,hide:false};
 function frame(view,quick){
   const w=stage.clientWidth,h=stage.clientHeight,up=h>w;
   sw=Math.max(w,h*16/9);sh=sw*9/16;scene.style.width=sw+'px';scene.style.height=sh+'px';
@@ -232,7 +238,7 @@ function frame(view,quick){
     const p=$('#panel'),fw=up?w:w-p.offsetWidth-w*.08,fh=up?h-p.offsetHeight-64-76:h-(h<640?56:80);
     s=Math.min(1,fw*.93/(sw*.6),fh*.96/(sh*.85));
     x=up?0:(fw+w*.02)/2-w/2;y=(up?76+fh/2:(h<640?52:72)+fh/2)-h/2+sh*s*.01;
-  }else if(view==='room'){const m=Math.max(0,(sw-w)/2);pan=Math.max(-m,Math.min(m,pan));x=pan;}
+  }else if(view==='room'){const m=Math.max(0,(sw-w)/2);if(lens.on&&lens.used&&m>0)pan=m*(1-2*lens.tx/w);pan=Math.max(-m,Math.min(m,pan));x=pan;}
   scene.classList.toggle('quick',!!quick);scene.classList.toggle('soft',view==='plan');
   scene.style.setProperty('--inv',1/s);
   scene.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
@@ -247,10 +253,10 @@ function show(el){
 const src=v=>{if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src;v.preload='auto';v.load();}};
 let stop=null;
 function clip(id,rate){return new Promise(done=>{
-  const v=$('#v'+id);src(v);let t;
+  const v=$('#v'+id);src(v);if(id==='2b')src($('#v1b'));let t;
   const end=ok=>{clearTimeout(t);v.onended=v.onplaying=null;stop=null;done(ok);};
   stop=()=>{v.pause();end(false);};
-  t=setTimeout(()=>{if(v.paused||v.currentTime<.1)end(false);},9000);
+  t=setTimeout(()=>{if(v.paused||v.currentTime<.1)end(false);},12000);
   v.onplaying=()=>show(v);v.onended=()=>end(true);
   v.playbackRate=rate;try{v.currentTime=0;}catch(e){}
   v.play().catch(()=>end(false));
@@ -259,7 +265,7 @@ const PATH={tower_plan:['1f','2f'],plan_room:['3f'],room_plan:['3b'],plan_tower:
 async function go(to){
   if(state===to||state==='moving')return;
   const from=state,id=++run,list=PATH[from+'_'+to],back=/b$/.test(list[0]);
-  state=stage.dataset.state='moving';
+  state=stage.dataset.state='moving';lens.hide=false;
   $$('.spot').forEach(s=>s.classList.remove('on'));
   if(from==='plan'||to==='tower')frame('tower',true);
   if(to==='room'){pan=0;const m=(sw-stage.clientWidth)/2;pan=Math.min(m,sw*.12);frame('room',true);}
@@ -272,7 +278,7 @@ async function go(to){
   }
   if(!ok)show($('#i-'+to));
   state=stage.dataset.state=to;frame(to,true);
-  ['3f','2b','1b','3b'].forEach(c=>src($('#v'+c)));
+  for(const c of{tower:[],plan:['3f','2b'],room:['3b']}[to])src($('#v'+c));
 }
 $('#skip').onclick=()=>stop&&stop();
 $('#enter').onclick=()=>go('room');
@@ -281,10 +287,54 @@ addEventListener('keydown',e=>{if(e.key!=='Escape'||$('#cal').open)return;if(sta
 
 /* ---- look around by dragging when the room is wider than the screen ---- */
 let grab=null;
-stage.addEventListener('pointerdown',e=>{if(state==='room'&&!e.target.closest('a,button')){grab={x:e.clientX,p:pan};scene.classList.add('drag');}});
+stage.addEventListener('pointerdown',e=>{if(!lens.on&&state==='room'&&!e.target.closest('a,button')){grab={x:e.clientX,p:pan};scene.classList.add('drag');}});
 addEventListener('pointermove',e=>{if(grab){pan=grab.p+(e.clientX-grab.x)*1.3;frame('room');}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{grab=null;scene.classList.remove('drag');});
 stage.style.touchAction='none';$('#floors').style.touchAction='pan-x';
+
+/* ---- X-ray lens: draws the blueprint half of whatever is on screen, moving or still ---- */
+const cv=$('#lens'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),xs={};
+for(const n of['tower','plan','room']){xs[n]=new Image();xs[n].src='residence/'+n+'-x.jpg';}
+let R=0,lastPan=0;
+function size(){R=Math.round(Math.max(74,Math.min(170,Math.min(innerWidth*.23,innerHeight*.19))));cv.width=cv.height=R*2*dpr;cv.style.width=cv.style.height=R*2+'px';}
+size();lens.x=lens.tx=innerWidth*.5;lens.y=lens.ty=innerHeight*.5;
+function aim(e){
+  const ui=e.target.closest&&e.target.closest('header,#intro li,#panel,#room .acts,#skip,.spot,dialog');
+  lens.hide=!!ui&&e.pointerType==='mouse';if(ui)return;
+  lens.tx=e.clientX;lens.ty=e.clientY-(e.pointerType==='mouse'?0:R*.55);lens.used=true;
+}
+stage.addEventListener('pointermove',e=>{if(lens.on&&(e.pointerType==='mouse'||e.buttons||e.pressure))aim(e);});
+stage.addEventListener('pointerdown',e=>{if(lens.on)aim(e);});
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')lens.hide=true;});
+$('#xr').onclick=()=>{lens.on=!lens.on;$('#xr').setAttribute('aria-pressed',lens.on);$('#look').textContent=lens.on?'':'. Drag to look around';if(state==='room')frame('room',true);};
+function draw(t){
+  requestAnimationFrame(draw);
+  if(!lens.used&&!calm.matches){const w=innerWidth,h=innerHeight,p=state==='plan'?scene.getBoundingClientRect():null;
+    lens.tx=(p?p.left+p.width/2:w*.505)+Math.sin(t/1700)*w*(h>w?.16:.07);lens.ty=(p?p.top+p.height/2:h*(h>w?.52:.45))+Math.sin(t/1050)*h*.07;}
+  lens.x+=(lens.tx-lens.x)*.2;lens.y+=(lens.ty-lens.y)*.2;
+  lens.r+=((lens.on&&!lens.hide?1:0)-lens.r)*.16;
+  if(lens.r<.02){cv.style.visibility='hidden';return;}
+  cv.style.visibility='visible';cv.style.transform=`translate(${lens.x-R}px,${lens.y-R}px) scale(${lens.r})`;
+  if(state==='room'&&lens.used&&sw>innerWidth+8){const m=(sw-innerWidth)/2,g=m*(1-2*lens.tx/innerWidth);if(Math.abs(g-lastPan)>4){lastPan=g;frame('room',true);}}
+  const el=$('#scene .top'),b=scene.getBoundingClientRect(),k=R*2/lens.r*0+R*2;
+  const vid=el.tagName==='VIDEO',im=vid?el:xs[el.id.slice(2)];
+  const W=vid?el.videoWidth:im.naturalWidth,H=vid?el.videoHeight/2:im.naturalHeight,y0=vid?H:0;
+  cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#0a1730';cx.fillRect(0,0,cv.width,cv.height);
+  if(!W||(vid&&el.readyState<2))return;
+  const sx=W/b.width,sy=H/b.height,hx=k/2*lens.r;             /* keep the picture true to size while the lens opens */
+  const l=(lens.x-hx-b.left)*sx,o=(lens.y-hx-b.top)*sy,ww=hx*2*sx,hh=hx*2*sy;
+  const x1=Math.max(0,l),y1=Math.max(0,o),x2=Math.min(W,l+ww),y2=Math.min(H,o+hh);
+  if(x2<=x1||y2<=y1)return;
+  cx.beginPath();cx.arc(cv.width/2,cv.width/2,cv.width/2,0,7);cx.save();cx.clip();
+  cx.drawImage(im,x1,y0+y1,x2-x1,y2-y1,(x1-l)/ww*cv.width,(y1-o)/hh*cv.height,(x2-x1)/ww*cv.width,(y2-y1)/hh*cv.height);
+  const on=state==='tower'&&$('.hit.on');           /* keep the picked floor visible through the lens */
+  if(on){const q=on.getBoundingClientRect(),f=cv.width/(hx*2),ok=on.classList.contains('free');cx.fillStyle=ok?'rgba(255,205,130,.34)':'rgba(246,240,227,.14)';cx.strokeStyle=ok?'#E8C486':'rgba(246,240,227,.7)';cx.lineWidth=2.5*dpr;
+    const a=[(q.left-lens.x+hx)*f,(q.top-lens.y+hx)*f,q.width*f,q.height*f];cx.fillRect(...a);cx.strokeRect(...a);}
+  if(state==='plan')for(const d of $$('.spot')){const q=d.getBoundingClientRect(),f=cv.width/(hx*2),g=d.classList.contains('main');cx.beginPath();cx.arc((q.left+q.width/2-lens.x+hx)*f,(q.top+q.height/2-lens.y+hx)*f,(g?9:7)*dpr,0,7);cx.fillStyle=g?'#C9A56B':'#F6F0E3';cx.fill();cx.lineWidth=3*dpr;cx.strokeStyle='#0a1730';cx.stroke();}
+  cx.restore();
+}
+requestAnimationFrame(draw);
+addEventListener('resize',size);
 
 /* ---- booking opens inside the page on the live site ---- */
 $$('.book').forEach(a=>a.addEventListener('click',e=>{
@@ -296,7 +346,6 @@ $('#cal button').onclick=()=>$('#cal').close();
 
 addEventListener('resize',()=>{if(state!=='moving')frame(state,true);hover(0);});
 fill();scene.classList.add('drag');frame('tower');requestAnimationFrame(()=>requestAnimationFrame(()=>scene.classList.remove('drag')));
-addEventListener('load',()=>setTimeout(()=>src($('#v3f')),2500));
 }
 </script>
 </body>
